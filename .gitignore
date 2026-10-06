@@ -1,5 +1,37 @@
+# Dependencies
 node_modules/
-.project_id
-.github_repo
+
+# Env / secrets (platform injects DATABASE_URL + auth on deploy)
 .env
 .env.*
+!.env.example
+
+# Build / deploy artifacts
+dist/
+.vercel/
+.output/
+.nitro/
+.tanstack/
+
+# Platform / local workspace markers
+.project_id
+.github_repo
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local QA / screenshot noise (keep screenshots/.gitkeep if present)
+screenshots/**
+!screenshots/.gitkeep
+screenshots/qa/
+screenshots/frames/
+screenshots/grids/
+screenshots/cands/
+*.log
+npm-debug.log*
