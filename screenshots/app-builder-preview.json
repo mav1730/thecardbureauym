@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "THE CARD BUREAU",
+      "hasCanvas": true,
+      "bodyTextLen": 2516,
+      "bodyTextHash": "38691faee52179136b0af850568827fcdff8a4a8571f0356ce69c9ac29ce20b5",
+      "bodyTextPrefix": "skip to content THE CARD BUREAU Your story, issued as a card. sh",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "THE CARD BUREAU",
+      "hasCanvas": true,
+      "bodyTextLen": 2486,
+      "bodyTextHash": "d062dea0595a15b67e6e18ffe9e2b3b85c0e589c83c5ac118c8e02cb79f8ed8d",
+      "bodyTextPrefix": "skip to content THE CARD BUREAU shop faq policies cart 0 premium",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND WARNING: this looks like a game/canvas app but src/lib/og/site.json is missing \"type\": \"x:game\". X uses og:type=x:game to present the unfurl as a game card — set it in /workspace/src/lib/og/site.json per /workspace/.grok/skills/og/SKILL.md. Do not invent x:type or overload twitter:card as the game signal.",
+    "BRAND WARNING: this looks like a game/canvas app but /workspace/public/x-banner.jpg is missing. Games need a 50:11 X feed card (1200×264 JPEG) at public/x-banner.jpg — open /workspace/.grok/skills/og/SKILL.md and finish the brand-asset pass."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
