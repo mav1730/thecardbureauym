@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="The Card Bureau">
-  <rect width="32" height="32" rx="7" fill="#FFF4E0"/>
-  <rect x="6" y="4.5" width="20" height="23" rx="2.4" fill="#111111"/>
-  <rect x="8.2" y="6.7" width="15.6" height="18.6" rx="1.2" fill="#FF4D3D"/>
-  <circle cx="16" cy="16" r="3.4" fill="#FFC93C"/>
-  <circle cx="16" cy="16" r="1.5" fill="#111111"/>
-</svg>
