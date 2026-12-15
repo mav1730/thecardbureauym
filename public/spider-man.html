@@ -15,6 +15,17 @@ section{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 5%;padding:24p
 figure{margin:0;min-width:0}img{width:100%;height:auto;display:block}
 button{padding:0;border:0;cursor:zoom-in;background:none;display:block;width:100%;border-radius:5.4% / 3.4%;overflow:hidden;box-shadow:3px 4px #151515}
 button:focus-visible{outline:4px solid #e23b26;outline-offset:6px}
+.scene{perspective:1200px;overflow:visible;box-shadow:none;container-type:inline-size}
+.inner{display:block;position:relative;aspect-ratio:638/1011;transform-style:preserve-3d;transition:transform 700ms cubic-bezier(.22,1,.36,1)}
+.inner>*{position:absolute;inset:0;border-radius:5.4% / 3.4%;backface-visibility:hidden;box-shadow:3px 4px #151515}
+.back{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;transform:rotateY(180deg);background:#161616;color:#faf6eb;padding:8%;font:600 5cqw monospace;overflow:hidden}
+.back strong{font:1000 15cqw/.9 Arial,sans-serif;letter-spacing:-.07em;color:#ff503c;overflow-wrap:anywhere}
+.back::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 100% 0,transparent 0 10cqw,#ffffff24 10cqw 10.4cqw),repeating-conic-gradient(from 90deg at 100% 0,#ffffff24 0 .45deg,transparent .45deg 12deg)}
+.flip{width:auto;font:bold 14px Arial;padding:5px 14px;border:2px solid;border-radius:20px;box-shadow:2px 2px #151515;cursor:pointer;color:inherit}
+.flip[aria-pressed=true]{background:#ff503c}
+.pinned .inner{transform:rotateY(180deg) scale(1.03)}
+@media(hover:hover) and (pointer:fine){.scene:hover .inner{transform:rotateY(180deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}}
 figcaption{margin-top:14px;font-weight:bold}small,p{font:14px/1.5 monospace}
 dialog{padding:0;border:0;background:transparent;overflow:visible;max-width:92vw}
 dialog::backdrop{background:#000d}dialog img{max-height:82vh;width:auto;max-width:90vw;object-fit:contain}
@@ -24,7 +35,7 @@ dialog button{color:white;cursor:pointer;text-align:right;font:bold 16px Arial;p
 <header><a href="./#/">THE CARD BUREAU</a><a href="./#/shop">Back to shop</a></header>
 <main>
 <div class="title"><h1>Spider-Man</h1><span>6 art cards</span></div>
-<p>Portrait CR80 &middot; 53.98 &times; 85.60 mm &middot; Select a card to see the full artwork.</p>
+<p>Portrait CR80 &middot; 53.98 &times; 85.60 mm &middot; Select a card to enlarge it or flip to see the back.</p>
 <section aria-label="Spider-Man cards"></section>
 </main>
 <dialog aria-label="Full card preview"><button type="button">Close &times;</button><img alt=""></dialog>
@@ -45,7 +56,19 @@ cards.forEach(([file,title,description],index)=>{
  const image=new Image(638,1011);
  image.src='./cards/spider-man/'+file+'.png';
  image.alt=description;
- button.append(image);
+ button.className='scene';
+ button.setAttribute('aria-label','Enlarge '+title+' artwork');
+ const inner=document.createElement('span');
+ inner.className='inner';
+ const back=document.createElement('span');
+ back.className='back';
+ back.setAttribute('aria-hidden','true');
+ const serial='0'+(index+1);
+ const heading=document.createElement('strong');
+ heading.textContent=title;
+ back.append('THE CARD BUREAU',heading,'SPIDER-MAN / '+serial+' OF 06');
+ inner.append(image,back);
+ button.append(inner);
  button.onclick=()=>{
   const full=preview.querySelector('img');
   full.src=image.src;
@@ -53,9 +76,13 @@ cards.forEach(([file,title,description],index)=>{
   preview.showModal();
  };
  const caption=document.createElement('figcaption');
- const number=document.createElement('small');
- number.textContent='0'+(index+1);
- caption.append(title,number);
+ const flip=document.createElement('button');
+ flip.className='flip';
+ flip.textContent='flip';
+ flip.setAttribute('aria-label','Flip '+title);
+ flip.setAttribute('aria-pressed','false');
+ flip.onclick=()=>flip.setAttribute('aria-pressed',String(figure.classList.toggle('pinned')));
+ caption.append(title,flip);
  figure.append(button,caption);
  document.querySelector('section').append(figure);
 });
