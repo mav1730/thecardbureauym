@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider-Man | The Card Bureau</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6eb;color:#161616;font:16px Arial,sans-serif}
+main,header{max-width:1080px;margin:auto;padding:0 5%}
+header,figcaption,.title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-block:22px;border-bottom:2px solid;font-weight:900;letter-spacing:-.04em}
+a{color:inherit;text-underline-offset:4px}header a:first-child{text-decoration:none}
+.title{margin:40px 0 12px;flex-wrap:wrap}h1{font:1000 clamp(44px,8vw,96px)/1 Arial,sans-serif;letter-spacing:-.075em;margin:0}
+.title span{background:#ff503c;border:2px solid;padding:7px 12px;transform:rotate(-4deg);font-weight:bold}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 5%;padding:24px 0 64px}
+figure{margin:0;min-width:0}img{width:100%;height:auto;display:block}
+button{padding:0;border:0;cursor:zoom-in;background:none;display:block;width:100%;border-radius:5.4% / 3.4%;overflow:hidden;box-shadow:3px 4px #151515}
+button:focus-visible{outline:4px solid #e23b26;outline-offset:6px}
+figcaption{margin-top:14px;font-weight:bold}small,p{font:14px/1.5 monospace}
+dialog{padding:0;border:0;background:transparent;overflow:visible;max-width:92vw}
+dialog::backdrop{background:#000d}dialog img{max-height:82vh;width:auto;max-width:90vw;object-fit:contain}
+dialog button{color:white;cursor:pointer;text-align:right;font:bold 16px Arial;padding:12px 0;box-shadow:none}
+@media(max-width:650px){section{grid-template-columns:repeat(2,1fr);gap:26px 6%}figcaption,small{font-size:12px}header{font-size:14px}.title{margin-top:28px}}
+</style>
+<header><a href="./#/">THE CARD BUREAU</a><a href="./#/shop">Back to shop</a></header>
+<main>
+<div class="title"><h1>Spider-Man</h1><span>6 art cards</span></div>
+<p>Portrait CR80 &middot; 53.98 &times; 85.60 mm &middot; Select a card to see the full artwork.</p>
+<section aria-label="Spider-Man cards"></section>
+</main>
+<dialog aria-label="Full card preview"><button type="button">Close &times;</button><img alt=""></dialog>
+<script>
+const cards=[
+ ['street','City walk','Spider-Man crossing a sunlit city street with a backpack'],
+ ['rooftop','Brand new day','Spider-Man on a rooftop overlooking the skyline'],
+ ['subway','Rush hour','Spider-Man standing in a crowded subway carriage'],
+ ['laundry','Laundry day','Spider-Man sitting beside a washing machine in the sunlight'],
+ ['red','Red alert','Spider-Man against a red comic book background'],
+ ['wash','Spin cycle','Spider-Man perched above a row of washing machines']
+];
+const preview=document.querySelector('dialog');
+preview.onclick=()=>preview.close();
+cards.forEach(([file,title,description],index)=>{
+ const figure=document.createElement('figure');
+ const button=document.createElement('button');
+ const image=new Image(638,1011);
+ image.src='./cards/spider-man/'+file+'.png';
+ image.alt=description;
+ button.append(image);
+ button.onclick=()=>{
+  const full=preview.querySelector('img');
+  full.src=image.src;
+  full.alt=description;
+  preview.showModal();
+ };
+ const caption=document.createElement('figcaption');
+ const number=document.createElement('small');
+ number.textContent='0'+(index+1);
+ caption.append(title,number);
+ figure.append(button,caption);
+ document.querySelector('section').append(figure);
+});
+</script>
+</html>

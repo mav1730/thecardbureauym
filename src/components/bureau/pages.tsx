@@ -56,6 +56,7 @@ export function HomePage() {
           <div className="hero-actions">
             <a className="btn tomato" href="#/product/quiet">make yours</a>
             <a className="btn" href="#/shop">browse cards</a>
+            <a className="btn mustard" href="/spider-man.html">Spider-Man</a>
           </div>
           <div className="stickers">
             <span className="sticker mustard">made to order</span>
@@ -187,11 +188,12 @@ export function ShopPage() {
   return (
     <div>
       <h1 className="display" style={{ fontSize: "clamp(48px, 8vw, 80px)" }}>shop</h1>
-      <p className="lede">seven cards. one size. put your photo and your lines on the front. from {inr(229)}.</p>
+      <p className="lede">seven custom designs. one size. put your photo and your lines on the front. from {inr(229)}.</p>
       <div className="stickers" style={{ margin: "16px 0 28px" }}>
         <span className="sticker mint">5–8 days</span>
         <span className="sticker mustard">both sides</span>
       </div>
+      <p style={{ marginBottom: 28 }}><a className="btn tomato" href="/spider-man.html">Spider-Man &middot; 6 art cards</a></p>
       <div className="grid-cards shop">
         {TEMPLATES.map((template, i) => (
           <Tile key={template.id} template={template} index={i} />
